@@ -139,7 +139,7 @@ NBNC-PSO-ES は [公開実装](https://github.com/bonsur-ustc/NBNC-PSO-ES) を�
 Python 3.11 以上が必要です。
 
 ```bash
-git clone https://github.com/ytkbys/niching-gdm-masters-research.git
+git clone https://github.com/ytkbys/niching-gdm-master-research.git
 cd niching-gdm-masters-research
 python -m venv .venv
 .venv\Scripts\activate
