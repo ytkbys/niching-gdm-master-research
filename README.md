@@ -140,7 +140,7 @@ Python 3.11 以上が必要です。
 
 ```bash
 git clone https://github.com/ytkbys/niching-gdm-master-research.git
-cd niching-gdm-masters-research
+cd niching-gdm-master-research
 python -m venv .venv
 .venv\Scripts\activate
 pip install -e ".[dev]"
