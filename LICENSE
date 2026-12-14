@@ -1,0 +1,60 @@
+MIT License
+
+Copyright (c) 2025 Yuta Kobayashi
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+Third-Party Components
+======================
+
+This repository bundles third-party code that is NOT covered by the MIT
+License above. Each component remains under its own license.
+
+1. src/niching_gdm/benchmarks/cec2013/
+   CEC2013 Niching Benchmark (M. G. Epitropakis, X. Li, A. P. Engelbrecht).
+   https://github.com/mikeagn/CEC2013
+   License: BSD 2-Clause (see src/niching_gdm/benchmarks/cec2013/LICENSE.txt)
+
+   Changes made in this repository (the algorithms and benchmark definitions
+   are unchanged):
+   - CF1.py, CF2.py, CF3.py, CF4.py, cec2013.py: absolute imports of the form
+     "from cec2013.xxx import *" were changed to package-relative imports
+     ("from .xxx import *") to fit the src/ package layout.
+   - CF1.py, CF2.py, CF3.py, CF4.py: data files (optima.dat and the CF3/CF4
+     rotation matrices) are now located relative to the module file instead
+     of the current working directory.
+   - cec2013.py: in how_many_goptima(), the value returned by evaluate() is
+     converted to a Python float for NumPy 2.x compatibility.
+   The above copyright notice, license conditions and disclaimer are retained
+   as required by the BSD 2-Clause License.
+
+2. src/niching_gdm/benchmarks/gecco2025/
+   GECCO 2025 multimodal optimization benchmark, Copyright 2021 Ali Ahrari.
+   License: CC BY-SA 4.0 (Attribution-ShareAlike 4.0 International),
+   https://creativecommons.org/licenses/by-sa/4.0/
+   (see src/niching_gdm/benchmarks/gecco2025/LICENSE.txt)
+
+   Changes made in this repository:
+   - ProblemMM.py: imports changed to package-relative imports, and data
+     files are now located relative to the module file.
+   - __init__.py and adapter.py were added (adapter.py wraps ProblemMM for
+     the RaDE algorithm and implements the evaluation metrics).
+   Because of the ShareAlike condition, modified or adapted material within
+   this directory is distributed under CC BY-SA 4.0, not under the MIT License.
